@@ -1,0 +1,291 @@
+/* ==========================================================================
+   1. VARIABLE DESIGN TOKENS (LIGHT THEME DEFAULT)
+   ========================================================================== */
+:root[data-theme="light"] {
+    --bg-main: #f4f7fa;
+    --card-bg: #ffffff;
+    --text-primary: #1a202c;
+    --text-secondary: #4a5568;
+    --chat-bg: #f8fafc;
+    --bot-bubble: #edf2f7;
+    --bot-text: #2d3748;
+    --user-bubble: #3182ce;
+    --user-text: #ffffff;
+    --border-color: #e2e8f0;
+    --toggle-bg: #e2e8f0;
+    --accent-success: #38a169;
+    --accent-danger: #e53e3e;
+    --shadow-main: 0 10px 25px rgba(160, 174, 192, 0.15);
+}
+
+/* ==========================================================================
+   2. VARIABLE DESIGN TOKENS (DARK THEME OVERRIDE)
+   ========================================================================== */
+:root[data-theme="dark"] {
+    --bg-main: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --chat-bg: #0f172a;
+    --bot-bubble: #334155;
+    --bot-text: #f1f5f9;
+    --user-bubble: #2563eb;
+    --user-text: #ffffff;
+    --border-color: #334155;
+    --toggle-bg: #334155;
+    --accent-success: #22c55e;
+    --accent-danger: #ef4444;
+    --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   3. BASE LAYOUT & ANIMATION TIMINGS
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.simulator-container {
+    width: 100%;
+    max-width: 650px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* ==========================================================================
+   4. GLASSMORPHIC CARDS & MENUS
+   ========================================================================== */
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow-main);
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-color);
+}
+
+.card h2 {
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.menu-card-btn {
+    background: transparent;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+}
+
+.menu-card-btn h3 {
+    margin: 0 0 6px 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.menu-card-btn p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.menu-card-btn:hover {
+    border-color: var(--user-bubble);
+    background-color: var(--chat-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.15);
+}
+
+/* ==========================================================================
+   5. CHAT STREAM GRAPHICS
+   ========================================================================== */
+.chat-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.status-dot {
+    height: 10px;
+    width: 10px;
+    background-color: var(--accent-success);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 12px;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.chat-log {
+    height: 380px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--chat-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.bot-message {
+    background-color: var(--bot-bubble);
+    color: var(--bot-text);
+    align-self: flex-start;
+    border-top-left-radius: 4px;
+}
+
+.user-message {
+    background-color: var(--user-bubble);
+    color: var(--user-text);
+    align-self: flex-end;
+    border-top-right-radius: 4px;
+}
+
+/* INTERACTION BUTTONS */
+.choices-container {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.choice-btn {
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 14px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    text-align: left;
+    font-weight: 500;
+}
+
+.choice-btn:hover {
+    border-color: var(--user-bubble);
+    color: var(--user-bubble);
+    background-color: var(--chat-bg);
+}
+
+/* TYPING INDICATOR */
+.typing-indicator {
+    display: flex;
+    gap: 5px;
+    padding: 12px 18px;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}
+
+/* ==========================================================================
+   6. FLOATING LIGHT/DARK THEME SWITCH
+   ========================================================================== */
+.theme-toggle-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.theme-toggle-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: var(--shadow-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Conditionally toggle icon display via attribute targeting */
+html[data-theme="light"] .icon-moon { display: none; }
+html[data-theme="light"] .icon-sun { display: inline-block; }
+html[data-theme="dark"] .icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: inline-block; }
+
+/* UTILITIES */
+.hidden { display: none !important; }
+.divider { border: 0; border-top: 1px solid var(--border-color); margin: 20px 0; }
+.tactics-list { padding-left: 20px; color: var(--text-secondary); }
+.tactics-list li { margin-bottom: 10px; }
+
+.btn-restart {
+    background-color: var(--user-bubble);
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+}
